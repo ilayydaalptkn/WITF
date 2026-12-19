@@ -13,7 +13,7 @@ Madde madde satır eşlemesi: **[GEREKSINIMLER.md](GEREKSINIMLER.md)**
 
 ## Projenin amacı
 
-Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında eşleşenleri uyum yüzdesine göre sıralar, eksik malzemeyi ve kalori/protein değerlerini gösterir. Üç sayfa vardır: buzdolabı araması, tarif kütüphanesi, iletişim formu.
+Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında eşleşenleri uyum yüzdesine göre sıralar, eksik malzemeyi ve kalori/protein değerlerini gösterir. Dört sayfa vardır: buzdolabı araması, tarif kütüphanesi, iletişim formu ve güvenlik uygulamaları.
 
 ## Sayfalar
 
@@ -28,7 +28,7 @@ Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında e
 
 ```
 WITF/
-├── index.html, tarifler.html, iletisim.html
+├── index.html, tarifler.html, iletisim.html, guvenlik.html
 ├── css/style.css
 ├── js/
 │   ├── ortak.js
@@ -106,7 +106,7 @@ Yenilemek için: `python tools/yenile-veri.py`
 
 ## Yapay zeka / yardımcı araçlar
 
-Bu projede yapay zekâ asistanı (Cursor / Grok) kullanıldı: klasör yapısı, HTML/CSS/JS iskeleti, malzeme eşleştirme, arayüz düzeltmeleri, README ve gereksinim tablosu. Veri seti UniTools’tan alındı; kod öğrenci tarafından çalıştırılıp kontrol edildi. Teslimden önce beyanı kendi cümlelerinle güncelle.
+Bu projede yapay zekâ asistanı (Cursor / Grok); klasör yapısını planlama, HTML/CSS/JavaScript iskeleti, malzeme eşleştirme algoritması, erişilebilirlik ve güvenlik kontrolleri, hata düzeltmeleri ve teslim dokümantasyonu için yardımcı araç olarak kullanıldı. Tarif verisi UniTools World Recipes veri setinden alındı. Üretilen kod ve özellikler yerel sunucuda ve yayımlanan sitede çalıştırılarak kontrol edildi.
 
 ## Demo notu
 
