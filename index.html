@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23c45c26' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-family='monospace' font-size='18' font-weight='bold'%3EWITF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="img/witf-fridge-hero.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
       </div>
     </section>
 
-    <div id="istatistikStrip" class="istatistik-serit" aria-label="Özet istatistikler"></div>
+    <div id="istatistikStrip" class="istatistik-serit" role="group" aria-label="Özet istatistikler"></div>
     <div id="veriDurum"></div>
 
     <section class="bolum">
@@ -76,7 +76,7 @@
     <section class="bolum bolum-vurgu grid-2">
       <article class="kart girdi-kart">
         <h2>Malzemeler</h2>
-        <div class="chip-bar" id="malzemeCipleri" aria-label="Hızlı malzeme ekle"></div>
+        <div class="chip-bar" id="malzemeCipleri" role="group" aria-label="Hızlı malzeme ekle"></div>
         <label class="gizli" for="malzemeGirdi">Malzemeler</label>
         <textarea id="malzemeGirdi" placeholder="yumurta, peynir, domates, makarna, sarımsak…"></textarea>
         <p class="ipucu">Türkçe / İngilizce · Ctrl+Enter ile ara</p>

@@ -59,17 +59,17 @@ WITF/
 
 | Gereksinim | Dosya ve satır |
 |------------|----------------|
-| Grid | `css/style.css`, 387. satır (`.tarif-grid`) |
-| Flexbox | `css/style.css`, 70. satır (`.header-inner`) |
+| Grid | `css/style.css`, 403. satır (`.tarif-grid`) |
+| Flexbox | `css/style.css`, 66. satır (`.header-inner`) |
 | `:root` değişkenleri | `css/style.css`, 4. satır |
-| Kırılma noktaları | `css/style.css`, 206 / 393 / 749 / 252 / 399. satırlar |
-| Hamburger menü | `css/style.css`, 206. satır; `js/ortak.js`, 629. satır |
-| `fetch` + `async/await` | `js/ortak.js`, 220. ve 255. satırlar |
+| Kırılma noktaları | `css/style.css`, 206 / 410 / 805 / 252 / 416. satırlar |
+| Hamburger menü | `css/style.css`, 206. satır; `js/ortak.js`, 632. satır |
+| `fetch` + `async/await` | `js/ortak.js`, 220. ve 257. satırlar |
 | `createElement` | `js/ortak.js`, 396. satır |
 | Arama / filtre | `js/tarifler-sayfa.js`, 47. satır; `js/ana-sayfa.js`, 159. satır |
-| `localStorage` | `js/ortak.js`, 281. satır (favori); 657. satır (tema) |
-| Form `preventDefault` | `js/iletisim-sayfa.js`, 54. satır |
-| `textContent` | `js/ortak.js`, 406. satır |
+| `localStorage` | `js/ortak.js`, 283. satır (favori); 659. satır (tema) |
+| Form `preventDefault` | `js/iletisim-sayfa.js`, 51. satır |
+| `textContent` | `js/ortak.js`, 408. satır |
 | XSS / izin listesi | `js/guvenlik.js`; güvenli DOM çıktısı `js/iletisim-sayfa.js` |
 | CSP ve başlıklar | Her sayfanın `<head>` meta etiketi; yerel sunucu `guvenli_sunucu.py`; Netlify/Cloudflare `_headers` |
 
@@ -87,9 +87,10 @@ Final projesi çerçeve kullanmadığı için Express, helmet, cors ve zod eklen
 - `localStorage` tema, favori, plan ve form taslağı içindir. Şifre veya oturum token’ı tutulmaz.
 - Yayın (GitHub Pages, Netlify, Cloudflare) HTTPS verir. `upgrade-insecure-requests` yerel `http://127.0.0.1` sunucusunu bozacağı için meta etikete konmadı.
 
-## Veri kaynağı ve lisans
+## Kullanılan veri / API ve lisans
 
 - [UniTools World Recipes](https://theunitools.com/en/data) v2 — **501** tarif
+- Anahtarlı bir API kullanılmaz. `fetch`, aynı kökendeki `data/tarifler.json` dosyasını asenkron yükler.
 - Lisans: **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**
 - Atıf: *UniTools — theunitools.com*
 - Besin değerleri porsiyon başı tahmindir; tıbbi ölçüm değildir.
@@ -99,10 +100,25 @@ Yenilemek için: `python tools/yenile-veri.py`
 
 ## Ekran görüntüleri
 
-- `img/ekran/ana-masaustu.png` — ana sayfa, masaüstü
-- `img/ekran/ana-mobil.png` — ana sayfa, telefon
-- `img/ekran/tarifler.png` — tarif kütüphanesi
-- `img/ekran/iletisim.png` — iletişim formu
+### Ana sayfa — masaüstü
+
+![WITF ana sayfasının masaüstü görünümü](img/ekran/ana-masaustu.png)
+
+### Ana sayfa — telefon
+
+![WITF ana sayfasının telefon görünümü](img/ekran/ana-mobil.png)
+
+### Tarif kütüphanesi
+
+![WITF tarif kütüphanesi](img/ekran/tarifler.png)
+
+### Favorilerim
+
+![WITF favoriler sayfası](img/ekran/favoriler.png)
+
+### İletişim
+
+![WITF iletişim formu](img/ekran/iletisim.png)
 
 ## Yapay zeka / yardımcı araçlar
 

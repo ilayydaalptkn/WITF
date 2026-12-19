@@ -383,6 +383,23 @@ html.koyu .btn-ikincil {
   margin: 0 0 0.5rem;
 }
 
+.veri-uyari {
+  color: #8a4b08;
+  background: #fff3cd;
+  border: 1px solid #e8c66a;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 0 0 0.75rem;
+}
+
+html.koyu .veri-uyari {
+  color: #ffe8ad;
+  background: #4a3513;
+  border-color: #8a671f;
+}
+
 .tarif-grid {
   display: grid;
   grid-template-columns: 1fr;

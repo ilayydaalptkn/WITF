@@ -230,8 +230,10 @@ async function tarifleriYukle() {
     const adet = gomulu.tarifler.length;
     veriDurumMesaj(
       kut,
-      adet + " tarif hazır" + (sebep ? " (" + sebep + ")" : "") + ".",
-      "veri-tamam"
+      sebep
+        ? "Ağ verisi yüklenemedi; " + adet + " tarif yedek veriden hazır (" + sebep + ")."
+        : adet + " tarif hazır.",
+      sebep ? "veri-uyari" : "veri-tamam"
     );
     return tarifCache;
   };
