@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="description" content="WITF iletişim formu — öneri ve geri bildirim.">
+  <title>WITF · İletişim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23c45c26' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-family='monospace' font-size='18' font-weight='bold'%3EWITF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#anaIcerik">İçeriğe atla</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="WITF, What's In The Fridge">
+        <span class="witf-mark">WITF</span>
+        <span class="logo-full">What's In The Fridge</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Buzdolabım</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="guvenlik.html">Güvenlik</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-ghost" id="temaBtn">🌙 Koyu</button>
+    </div>
+  </header>
+
+  <main id="anaIcerik">
+    <section class="hero-banner hero-kisa">
+      <p class="witf-pill">WITF</p>
+      <h1>İletişim</h1>
+      <p class="lead">Tarif önerisi, hata bildirimi veya geri bildirim.</p>
+    </section>
+
+    <figure class="hero-gorsel">
+      <img src="img/witf-fridge-hero.svg" width="480" height="200" alt="WITF buzdolabı temalı başlık görseli">
+    </figure>
+
+    <section class="form-kart" aria-labelledby="formBaslik">
+      <h2 id="formBaslik">Mesaj gönder</h2>
+      <form id="iletisimForm" novalidate>
+        <div class="form-grup">
+          <label for="ad">Ad soyad *</label>
+          <input type="text" id="ad" name="ad" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="hataAd">
+          <div class="alan-hata" id="hataAd" role="alert"></div>
+        </div>
+        <div class="form-grup">
+          <label for="email">E-posta *</label>
+          <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" aria-describedby="hataEmail">
+          <div class="alan-hata" id="hataEmail" role="alert"></div>
+        </div>
+        <div class="form-grup">
+          <label for="konu">Konu *</label>
+          <select id="konu" name="konu" required aria-describedby="hataKonu">
+            <option value="">Seçiniz</option>
+            <option value="oner">Tarif önerisi</option>
+            <option value="hata">Hata bildirimi</option>
+            <option value="diger">Diğer</option>
+          </select>
+          <div class="alan-hata" id="hataKonu" role="alert"></div>
+        </div>
+        <div class="form-grup">
+          <label for="mesaj">Mesajınız *</label>
+          <textarea id="mesaj" name="mesaj" rows="5" required minlength="10" maxlength="2000" aria-describedby="hataMesaj"></textarea>
+          <div class="alan-hata" id="hataMesaj" role="alert"></div>
+        </div>
+        <button type="submit" class="btn-primary">WITF · Gönder</button>
+        <div id="basari" class="basari gizli" role="status" tabindex="-1"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer-rich">
+    <p class="footer-mark"><span class="witf-mark-inline">WITF</span></p>
+    <p class="footer-full">What's In The Fridge</p>
+    <p>Form taslağı tarayıcıda saklanır (localStorage).</p>
+  </footer>
+
+  <script src="js/guvenlik.js"></script>
+  <script src="js/tarifler-veri.js"></script>
+  <script src="js/malzeme-gosterim.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/iletisim-sayfa.js"></script>
+</body>
+</html>

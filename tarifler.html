@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="description" content="WITF tarif kütüphanesi — 501 tarif, filtre ve favoriler.">
+  <title>WITF · Tarifler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23c45c26' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-family='monospace' font-size='18' font-weight='bold'%3EWITF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#anaIcerik">İçeriğe atla</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="WITF, What's In The Fridge">
+        <span class="witf-mark">WITF</span>
+        <span class="logo-full">What's In The Fridge</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Buzdolabım</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="guvenlik.html">Güvenlik</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-ghost" id="temaBtn">🌙 Koyu</button>
+    </div>
+  </header>
+
+  <main id="anaIcerik">
+    <section class="hero-banner hero-kisa">
+      <p class="witf-pill">WITF</p>
+      <h1>Tarif kütüphanesi</h1>
+      <p class="lead">501 dünya mutfağı tarifi — ada, malzemeye, kategoriye ve zorluğa göre süz.</p>
+    </section>
+    <div id="istatistikStrip" class="istatistik-serit" aria-label="Özet istatistikler"></div>
+    <div id="veriDurum"></div>
+
+    <section class="filtre-bar" aria-label="Arama ve filtre">
+      <label>
+        Ara
+        <input type="search" id="arama" placeholder="Tarif adı veya malzeme…" autocomplete="off">
+      </label>
+      <label>
+        Kategori
+        <select id="kategoriFiltre">
+          <option value="hepsi">Tümü</option>
+        </select>
+      </label>
+      <label>
+        Zorluk
+        <select id="zorlukFiltre">
+          <option value="hepsi">Tümü</option>
+          <option value="easy">Kolay</option>
+          <option value="medium">Orta</option>
+          <option value="hard">Zor</option>
+        </select>
+      </label>
+      <label>
+        Sırala
+        <select id="siralama">
+          <option value="ad">Ada göre</option>
+          <option value="sure">Süreye göre</option>
+          <option value="zorluk">Zorluğa göre</option>
+        </select>
+      </label>
+      <label class="filtre-onay">
+        <input type="checkbox" id="sadeceFavori">
+        Sadece favoriler
+      </label>
+    </section>
+
+    <p class="meta" id="tarifSayac" aria-live="polite"></p>
+    <p id="tarifBos" class="meta gizli" role="status"></p>
+    <div id="tumTarifler" class="tarif-grid"></div>
+    <nav class="sayfalama" id="sayfalama" aria-label="Tarif sayfaları"></nav>
+  </main>
+
+  <footer class="site-footer-rich">
+    <p class="footer-mark"><span class="witf-mark-inline">WITF</span></p>
+    <p class="footer-full">What's In The Fridge</p>
+    <p>Veri: <a href="https://theunitools.com/en/data" target="_blank" rel="noopener noreferrer">UniTools</a> · CC BY-SA 4.0</p>
+  </footer>
+
+  <script src="js/guvenlik.js"></script>
+  <script src="js/tarifler-veri.js"></script>
+  <script src="js/malzeme-gosterim.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/tarifler-sayfa.js"></script>
+</body>
+</html>

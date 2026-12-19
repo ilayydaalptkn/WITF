@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WITF güvenlik notları: XSS, izin listesi, CSP ve gizli bilgi yok.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>WITF · Güvenlik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23c45c26' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-family='monospace' font-size='18' font-weight='bold'%3EWITF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#anaIcerik">İçeriğe atla</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="WITF, What's In The Fridge">
+        <span class="witf-mark">WITF</span>
+        <span class="logo-full">What's In The Fridge</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Buzdolabım</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="guvenlik.html">Güvenlik</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-ghost" id="temaBtn">🌙 Koyu</button>
+    </div>
+  </header>
+
+  <main id="anaIcerik">
+    <section class="hero-banner hero-kisa">
+      <p class="witf-pill">WITF</p>
+      <h1>Güvenlik</h1>
+      <p class="lead">Slayttaki XSS, izin listesi ve güvenli başlıkların bu statik sitedeki karşılığı. Sunucu çerçevesi yok; kontrol tarayıcıda ve yayın başlıklarında.</p>
+    </section>
+
+    <section class="bolum">
+      <h2 class="bolum-baslik">Bu sitede uygulananlar</h2>
+      <ul id="guvenListe" class="guven-liste"></ul>
+    </section>
+
+    <section class="bolum grid-2">
+      <article class="kart">
+        <h2>XSS denemesi</h2>
+        <p class="meta">Etiket yazın. Çıktı düz metin olur; betik çalışmaz.</p>
+        <label for="xssGirdi">Deneme metni</label>
+        <input id="xssGirdi" type="text" maxlength="300" autocomplete="off" value="&lt;img src=x onerror=alert(1)&gt;">
+        <button type="button" class="btn-primary" id="xssDene">Metin olarak göster</button>
+        <p id="xssCikti" class="xss-cikti"></p>
+        <p id="xssNot" class="meta" role="status"></p>
+      </article>
+
+      <article class="kart">
+        <h2>Bağlantı izni</h2>
+        <p class="meta">Yalnızca http ve https. javascript: reddedilir.</p>
+        <label for="linkGirdi">Adres</label>
+        <input id="linkGirdi" type="text" maxlength="300" autocomplete="off" value="javascript:alert(1)">
+        <button type="button" class="btn-primary" id="linkDene">Kontrol et</button>
+        <p id="linkSonuc" class="meta" role="status"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer-rich">
+    <p class="footer-mark"><span class="witf-mark-inline">WITF</span></p>
+    <p class="footer-full">What's In The Fridge</p>
+    <p>Şifre saklanmaz. Yayın adresi HTTPS olmalıdır.</p>
+  </footer>
+
+  <script src="js/guvenlik.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/guvenlik-sayfa.js"></script>
+</body>
+</html>

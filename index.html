@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="description" content="WITF – What's In The Fridge: 501 tarif, malzeme eşleştirme, makrolar.">
+  <title>WITF · What's In The Fridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23c45c26' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='white' font-family='monospace' font-size='18' font-weight='bold'%3EWITF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#anaIcerik">İçeriğe atla</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="WITF, What's In The Fridge">
+        <span class="witf-mark" aria-hidden="true">WITF</span>
+        <span class="logo-full">What's In The Fridge</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">☰</button>
+      <nav class="site-nav" id="siteNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Buzdolabım</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="guvenlik.html">Güvenlik</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-ghost" id="temaBtn">🌙 Koyu</button>
+    </div>
+  </header>
+
+  <main id="anaIcerik">
+    <figure class="hero-gorsel">
+      <img src="img/witf-fridge-hero.svg" width="480" height="200" alt="WITF markası ve buzdolabı temalı illüstrasyon">
+    </figure>
+    <section class="hero-banner">
+      <div class="hero-icerik">
+        <p class="witf-pill">WITF</p>
+        <h1>What's In The Fridge?</h1>
+        <p class="lead">Dünya mutfağından <strong>501</strong> tarif. Malzemelerini yaz; uyum yüzdesi, eksik liste ve porsiyon makroları gelsin.</p>
+        <div class="hero-aksiyon">
+          <a class="btn-primary btn-link" href="tarifler.html">Tüm tariflere göz at</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="istatistikStrip" class="istatistik-serit" aria-label="Özet istatistikler"></div>
+    <div id="veriDurum"></div>
+
+    <section class="bolum">
+      <h2 class="bolum-baslik">Nasıl çalışır?</h2>
+      <div class="adim-grid">
+        <article class="adim-kart">
+          <span class="adim-no">1</span>
+          <h3>Malzemeleri yaz</h3>
+          <p>Buzdolabındakileri virgülle ayır veya hızlı etiketlere tıkla.</p>
+        </article>
+        <article class="adim-kart">
+          <span class="adim-no">2</span>
+          <h3>WITF eşleştirsin</h3>
+          <p>501 tarif arasında eksik malzemeyi ve eşleşme yüzdesini gör.</p>
+        </article>
+        <article class="adim-kart">
+          <span class="adim-no">3</span>
+          <h3>Planla &amp; takip et</h3>
+          <p>Plana ekle; toplam kalori ve protein otomatik hesaplansın.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bolum bolum-vurgu grid-2">
+      <article class="kart girdi-kart">
+        <h2>Malzemeler</h2>
+        <div class="chip-bar" id="malzemeCipleri" aria-label="Hızlı malzeme ekle"></div>
+        <label class="gizli" for="malzemeGirdi">Malzemeler</label>
+        <textarea id="malzemeGirdi" placeholder="yumurta, peynir, domates, makarna, sarımsak…"></textarea>
+        <p class="ipucu">Türkçe / İngilizce · Ctrl+Enter ile ara</p>
+        <div class="girdi-aksiyon">
+          <button type="button" class="btn-primary" id="tarifBulBtn">WITF · Tarif bul</button>
+          <button type="button" class="btn-ikincil" id="malzemeTemizleBtn">Temizle</button>
+        </div>
+      </article>
+
+      <article class="kart plan-kart">
+        <h2><span class="witf-mark-inline">WITF</span> menü planı</h2>
+        <p class="meta">Kartlardan “Plana ekle” → günlük makro özeti.</p>
+        <div id="planIcerik"></div>
+      </article>
+    </section>
+
+    <section class="bolum" aria-labelledby="oneCikanBaslik">
+      <h2 id="oneCikanBaslik" class="bolum-baslik">Öne çıkan tarifler</h2>
+      <p class="meta bolum-alt">Her yenilemede farklı 6 öneri — <a href="tarifler.html">501 tarifin tamamı</a></p>
+      <div id="oneCikanTarifler" class="tarif-grid"></div>
+    </section>
+
+    <section class="bolum" aria-labelledby="sonucBaslik">
+      <h2 id="sonucBaslik" class="bolum-baslik">Önerilen tarifler</h2>
+      <p id="bosSonuc" class="meta gizli" role="status"></p>
+      <div id="eslesenTarifler" class="tarif-grid"></div>
+      <button type="button" class="btn-ikincil gizli" id="dahaFazlaBtn">Daha fazla göster</button>
+    </section>
+  </main>
+
+  <footer class="site-footer-rich">
+    <p class="footer-mark"><span class="witf-mark-inline">WITF</span></p>
+    <p class="footer-full">What's In The Fridge</p>
+    <p>Veri: <a href="https://theunitools.com/en/data" target="_blank" rel="noopener noreferrer">UniTools World Recipes</a> · CC BY-SA 4.0</p>
+  </footer>
+
+  <script src="js/guvenlik.js"></script>
+  <script src="js/tarifler-veri.js"></script>
+  <script src="js/malzeme-gosterim.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/ana-sayfa.js"></script>
+</body>
+</html>
