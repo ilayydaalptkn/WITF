@@ -6,8 +6,8 @@ Bu tablo, ödev PDF’indeki her zorunlu maddenin projede **hangi dosyada ve sat
 
 | Madde | Nerede |
 |-------|--------|
-| En az 3 ayrı sayfa | `index.html`, `tarifler.html`, `iletisim.html` |
-| Ortak gezinme menüsü | `index.html` 23. satır, `tarifler.html` 23. satır, `iletisim.html` 23. satır |
+| En az 3 ayrı sayfa | 5 sayfa: `index.html`, `tarifler.html`, `favoriler.html`, `iletisim.html`, `guvenlik.html` |
+| Ortak gezinme menüsü | Beş HTML sayfasındaki `.site-nav` bölümü |
 | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 16, 23, 34, 38, 55, 103. satırlar |
 | Meta viewport | `index.html` 5. satır (diğer sayfalarda da aynı) |
 | Form + `required`, `type="email"`, `minlength` | `iletisim.html` 47–70. satırlar |
@@ -88,6 +88,6 @@ Final yasağı nedeniyle React, Express, helmet, cors ve zod kullanılmadı. Ayn
 
 - 501 tariflik açık veri seti ve CC BY-SA 4.0 atfı
 - Malzeme eşleştirme yüzdesi, eksik liste, menü planı makroları
-- Sayfalama, zorluk filtresi, sıralama, favori süzgeci
+- Sayfalama, zorluk filtresi, sıralama ve bağımsız favoriler sayfası
 - Koyu tema, atlama bağlantısı, modal tarif detayı
 - `prefers-reduced-motion` (`css/style.css` 980. satır)

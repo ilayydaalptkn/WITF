@@ -554,6 +554,45 @@ html.koyu .btn-ikincil {
   font-size: 0.9rem;
 }
 
+.favori-ozet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.favori-ozet p {
+  margin: 0;
+}
+
+.favori-ozet .btn-ikincil {
+  margin-top: 0;
+}
+
+.bos-durum {
+  padding: 2rem 1rem;
+  margin-top: 1rem;
+  border: 2px dashed rgba(196, 92, 38, 0.35);
+  border-radius: var(--radius);
+  text-align: center;
+  background: var(--surface);
+}
+
+.bos-durum p {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.bos-durum .btn-link {
+  margin-top: 0;
+}
+
 .plan-kart {
   border-left: 4px solid var(--brand);
 }
