@@ -5,8 +5,21 @@ const LS_TEMA = "witf_tema";
 const LS_FORM = "witf_form";
 const LS_PLAN = "witf_plan";
 const LS_MALZEME = "witf_sonMalzeme";
+const LS_ALISVERIS = "witf_alisveris";
 
 const ZORLUK_TR = { easy: "Kolay", medium: "Orta", hard: "Zor" };
+const KATEGORI_IZIN = new Set([
+  "bread",
+  "breakfast",
+  "dessert",
+  "drink",
+  "main",
+  "salad",
+  "sauce",
+  "side",
+  "snack",
+  "soup",
+]);
 
 /** Türkçe → İngilizce malzeme ipuçları (eşleştirme için) */
 const SOZLUK_TR = {
@@ -80,7 +93,6 @@ const SOZLUK_TR = {
   kasar: ["kashar", "cheese"],
   kaşar: ["cheese"],
   "beyaz peynir": ["feta", "white cheese"],
-  yogurt: ["yogurt", "yoghurt"],
   ayran: ["yogurt"],
   bulgur: ["bulgur", "burghul"],
   pekmez: ["molasses"],
@@ -316,6 +328,114 @@ function planTemizle() {
   localStorage.setItem(LS_PLAN, "[]");
 }
 
+function alisverisIsaretler() {
+  try {
+    const ham = JSON.parse(localStorage.getItem(LS_ALISVERIS) || "[]");
+    return Array.isArray(ham) ? ham : [];
+  } catch {
+    return [];
+  }
+}
+
+function alisverisToggle(anahtar) {
+  const list = alisverisIsaretler();
+  const i = list.indexOf(anahtar);
+  if (i === -1) list.push(anahtar);
+  else list.splice(i, 1);
+  localStorage.setItem(LS_ALISVERIS, JSON.stringify(list));
+  return list.includes(anahtar);
+}
+
+function alisverisIsaretTemizle() {
+  localStorage.setItem(LS_ALISVERIS, "[]");
+}
+
+function kategoriGorselYolu(kategori) {
+  const k = String(kategori || "").toLowerCase();
+  const guvenli = KATEGORI_IZIN.has(k) ? k : "main";
+  return "img/kategori/" + guvenli + ".svg";
+}
+
+let toastZamanlayici = null;
+
+function toastGoster(metin, baglantiHref = "", baglantiMetin = "") {
+  let kutu = document.getElementById("witfToast");
+  if (!kutu) {
+    kutu = document.createElement("div");
+    kutu.id = "witfToast";
+    kutu.className = "toast gizli";
+    kutu.setAttribute("role", "status");
+    kutu.setAttribute("aria-live", "polite");
+    document.body.appendChild(kutu);
+  }
+  kutu.textContent = "";
+  const yazi = document.createElement("span");
+  yazi.textContent = metin;
+  kutu.appendChild(yazi);
+
+  if (baglantiHref && baglantiMetin) {
+    const a = document.createElement("a");
+    a.className = "toast-link";
+    a.href = baglantiHref;
+    a.textContent = baglantiMetin;
+    kutu.appendChild(a);
+  }
+
+  kutu.classList.remove("gizli");
+  kutu.classList.add("gorunur");
+  if (toastZamanlayici) window.clearTimeout(toastZamanlayici);
+  toastZamanlayici = window.setTimeout(() => {
+    kutu.classList.remove("gorunur");
+    kutu.classList.add("gizli");
+  }, 3500);
+}
+
+function kartDurumlariniSenkronizeEt() {
+  const favSet = new Set(favoriSlugs());
+  const planSet = new Set(planSlugs());
+  document.querySelectorAll(".tarif-kart[data-slug]").forEach((kart) => {
+    const slug = kart.dataset.slug;
+    const fav = favSet.has(slug);
+    const planda = planSet.has(slug);
+    kart.classList.toggle("favori", fav);
+    const favBtn = kart.querySelector('button[data-aksiyon="favori"]');
+    if (favBtn) {
+      favBtn.textContent = fav ? "★ Favori" : "☆ Favori";
+      favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
+    }
+    const planBtn = kart.querySelector('button[data-aksiyon="plan"]');
+    if (planBtn) {
+      planBtn.textContent = planda ? "✓ Planda" : "+ Plana ekle";
+      planBtn.setAttribute("aria-pressed", planda ? "true" : "false");
+    }
+  });
+}
+
+function navRozetleriGuncelle() {
+  const favAdet = favoriSlugs().length;
+  const planAdet = planSlugs().length;
+  document.querySelectorAll(".site-nav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (href !== "favoriler.html" && href !== "index.html") return;
+    let rozet = a.querySelector(".nav-rozet");
+    const adet = href === "favoriler.html" ? favAdet : planAdet;
+    if (adet > 0) {
+      if (!rozet) {
+        rozet = document.createElement("span");
+        rozet.className = "nav-rozet";
+        a.appendChild(rozet);
+      }
+      rozet.textContent = String(adet);
+      rozet.title =
+        href === "favoriler.html"
+          ? adet + " favori tarif"
+          : "Menü planında " + adet + " tarif";
+    } else if (rozet) {
+      rozet.remove();
+    }
+  });
+}
+
 function tarifAramaMetni(tarif) {
   const parcalar = [tarif.ad, tarif.adEn, tarif.ozet, tarif.kategoriTr, tarif.kategori];
   (tarif.malzemeler || []).forEach((m) => {
@@ -402,6 +522,21 @@ function tarifKartiOlustur(tarif, opsiyon = {}) {
 
   if (favoriSlugs().includes(tarif.slug)) article.classList.add("favori");
 
+  const kapak = document.createElement("div");
+  kapak.className = "kart-kapak";
+  const img = document.createElement("img");
+  img.src = kategoriGorselYolu(tarif.kategori);
+  img.width = 120;
+  img.height = 72;
+  img.loading = "lazy";
+  img.alt = (tarif.kategoriTr || "Tarif") + " kategorisi illüstrasyonu";
+  kapak.appendChild(img);
+  const katEtiket = document.createElement("span");
+  katEtiket.className = "kart-kat-etiket";
+  katEtiket.textContent = tarif.kategoriTr || tarif.kategori;
+  kapak.appendChild(katEtiket);
+  article.appendChild(kapak);
+
   const ust = document.createElement("div");
   ust.className = "ust";
   const h3 = document.createElement("h3");
@@ -465,12 +600,18 @@ function tarifKartiOlustur(tarif, opsiyon = {}) {
     const fb = document.createElement("button");
     fb.type = "button";
     fb.className = "btn-mini";
-    fb.textContent = article.classList.contains("favori") ? "★ Favori" : "☆ Favori";
+    fb.dataset.aksiyon = "favori";
+    const favMi = article.classList.contains("favori");
+    fb.textContent = favMi ? "★ Favori" : "☆ Favori";
+    fb.setAttribute("aria-pressed", favMi ? "true" : "false");
     fb.addEventListener("click", () => {
       const on = favoriToggle(tarif.slug);
-      article.classList.toggle("favori", on);
-      fb.textContent = on ? "★ Favori" : "☆ Favori";
       document.dispatchEvent(new CustomEvent("favoriGuncellendi"));
+      toastGoster(
+        on ? "Favorilere eklendi: " + tarif.ad : "Favorilerden çıkarıldı.",
+        on && location.pathname.split("/").pop() !== "favoriler.html" ? "favoriler.html" : "",
+        on ? "Favorilere git" : ""
+      );
     });
     aksiyon.appendChild(fb);
   }
@@ -479,12 +620,19 @@ function tarifKartiOlustur(tarif, opsiyon = {}) {
     const pb = document.createElement("button");
     pb.type = "button";
     pb.className = "btn-mini";
+    pb.dataset.aksiyon = "plan";
     const planda = planSlugs().includes(tarif.slug);
     pb.textContent = planda ? "✓ Planda" : "+ Plana ekle";
+    pb.setAttribute("aria-pressed", planda ? "true" : "false");
     pb.addEventListener("click", () => {
       const on = planToggle(tarif.slug);
-      pb.textContent = on ? "✓ Planda" : "+ Plana ekle";
       document.dispatchEvent(new CustomEvent("planGuncellendi"));
+      const sayfa = location.pathname.split("/").pop() || "index.html";
+      toastGoster(
+        on ? "Menü planına eklendi: " + tarif.ad : "Menü planından çıkarıldı.",
+        on && sayfa !== "index.html" ? "index.html#planKart" : "",
+        on ? "Planı gör" : ""
+      );
     });
     aksiyon.appendChild(pb);
   }
@@ -494,21 +642,53 @@ function tarifKartiOlustur(tarif, opsiyon = {}) {
   return article;
 }
 
+let modalSonOdak = null;
+let modalSayacInterval = null;
+
+function modalSayacDurdur() {
+  if (modalSayacInterval) {
+    window.clearInterval(modalSayacInterval);
+    modalSayacInterval = null;
+  }
+}
+
+function modalOdaklanabilirler(modal) {
+  return [
+    ...modal.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ),
+  ];
+}
+
 function modalKapat() {
   const m = document.getElementById("witfDetayModal");
-  if (!m) return;
+  if (!m || m.classList.contains("kapali")) return;
+  modalSayacDurdur();
   m.classList.add("kapali");
   m.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-acik");
+  if (modalSonOdak && typeof modalSonOdak.focus === "function") {
+    modalSonOdak.focus();
+  }
+  modalSonOdak = null;
+}
+
+function sureFormatla(saniye) {
+  const guvenli = Math.max(0, Math.floor(saniye));
+  const dk = String(Math.floor(guvenli / 60)).padStart(2, "0");
+  const sn = String(guvenli % 60).padStart(2, "0");
+  return dk + ":" + sn;
 }
 
 function tarifDetayGoster(tarif) {
   modalKur();
+  modalSayacDurdur();
   const m = document.getElementById("witfDetayModal");
   const govde = document.getElementById("modalGovde");
   const baslik = document.getElementById("modalBaslik");
   if (!m || !govde || !baslik) return;
 
+  modalSonOdak = document.activeElement;
   baslik.textContent = ulkeBayragi(tarif.ulke) + " " + tarif.ad;
   govde.textContent = "";
 
@@ -523,47 +703,250 @@ function tarifDetayGoster(tarif) {
   oz.textContent = tarif.ozet;
   govde.appendChild(oz);
 
+  const temelPorsiyon = Math.max(1, Number(tarif.porsiyon) || 2);
+  let seciliPorsiyon = temelPorsiyon;
+
   const meta = document.createElement("p");
   meta.className = "meta";
-  meta.textContent =
-    tarif.kategoriTr +
-    " · " +
-    (ZORLUK_TR[tarif.zorluk] || tarif.zorluk) +
-    " · " +
-    tarif.porsiyon +
-    " porsiyon · " +
-    (tarif.hazirlikDk + tarif.pisirmeDk) +
-    " dk";
   govde.appendChild(meta);
 
   const bes = document.createElement("div");
   bes.className = "besin-ozet";
-  besinOzetSatirlari(tarif.besin).forEach(([lbl, val, birim]) => {
-    const sp = document.createElement("span");
-    sp.textContent = lbl + ": " + val + birim;
-    bes.appendChild(sp);
-  });
   govde.appendChild(bes);
+
+  const porsiyonBar = document.createElement("div");
+  porsiyonBar.className = "porsiyon-bar";
+  porsiyonBar.setAttribute("role", "group");
+  porsiyonBar.setAttribute("aria-label", "Porsiyon ölçekleyici");
+
+  const pEtiket = document.createElement("span");
+  pEtiket.className = "porsiyon-etiket";
+  pEtiket.textContent = "Porsiyon:";
+
+  const azaltBtn = document.createElement("button");
+  azaltBtn.type = "button";
+  azaltBtn.className = "btn-mini";
+  azaltBtn.textContent = "−";
+  azaltBtn.setAttribute("aria-label", "Porsiyonu azalt");
+
+  const pDeger = document.createElement("strong");
+  pDeger.className = "porsiyon-deger";
+  pDeger.setAttribute("aria-live", "polite");
+
+  const artirBtn = document.createElement("button");
+  artirBtn.type = "button";
+  artirBtn.className = "btn-mini";
+  artirBtn.textContent = "+";
+  artirBtn.setAttribute("aria-label", "Porsiyonu artır");
+
+  const sifirlaBtn = document.createElement("button");
+  sifirlaBtn.type = "button";
+  sifirlaBtn.className = "btn-mini btn-detay";
+  sifirlaBtn.textContent = "Sıfırla";
+
+  porsiyonBar.appendChild(pEtiket);
+  porsiyonBar.appendChild(azaltBtn);
+  porsiyonBar.appendChild(pDeger);
+  porsiyonBar.appendChild(artirBtn);
+  porsiyonBar.appendChild(sifirlaBtn);
+  govde.appendChild(porsiyonBar);
 
   const malBas = document.createElement("h3");
   malBas.textContent = "Malzemeler";
   govde.appendChild(malBas);
   const malListe = document.createElement("ul");
-  tarif.malzemeler.forEach((m) => {
-    const li = document.createElement("li");
-    li.textContent = typeof malzemeSatirMetni === "function" ? malzemeSatirMetni(m) : m.ad;
-    malListe.appendChild(li);
-  });
   govde.appendChild(malListe);
 
-  if (tarif.adimlar && tarif.adimlar.length) {
-    const adBas = document.createElement("h3");
-    adBas.textContent = "Hazırlanış";
-    govde.appendChild(adBas);
-    const adListe = document.createElement("ol");
-    tarif.adimlar.forEach((adim) => {
+  function porsiyonGuncelle() {
+    const carpan = seciliPorsiyon / temelPorsiyon;
+    pDeger.textContent = seciliPorsiyon + " porsiyon";
+    azaltBtn.disabled = seciliPorsiyon <= 1;
+    artirBtn.disabled = seciliPorsiyon >= 20;
+    sifirlaBtn.disabled = seciliPorsiyon === temelPorsiyon;
+
+    meta.textContent =
+      tarif.kategoriTr +
+      " · " +
+      (ZORLUK_TR[tarif.zorluk] || tarif.zorluk) +
+      " · " +
+      seciliPorsiyon +
+      " porsiyon · " +
+      (tarif.hazirlikDk + tarif.pisirmeDk) +
+      " dk";
+
+    bes.textContent = "";
+    besinOzetSatirlari(tarif.besin).forEach(([lbl, val, birim]) => {
+      const sp = document.createElement("span");
+      const toplamVal = Math.round(val * seciliPorsiyon);
+      sp.textContent =
+        seciliPorsiyon === 1
+          ? lbl + ": " + val + birim
+          : lbl + ": " + val + birim + "/prs (" + toplamVal + birim + " top.)";
+      bes.appendChild(sp);
+    });
+
+    malListe.textContent = "";
+    tarif.malzemeler.forEach((mal) => {
       const li = document.createElement("li");
-      li.textContent = adim;
+      li.textContent =
+        typeof malzemeSatirMetni === "function" ? malzemeSatirMetni(mal, carpan) : mal.ad;
+      malListe.appendChild(li);
+    });
+  }
+
+  azaltBtn.addEventListener("click", () => {
+    if (seciliPorsiyon > 1) {
+      seciliPorsiyon -= 1;
+      porsiyonGuncelle();
+    }
+  });
+  artirBtn.addEventListener("click", () => {
+    if (seciliPorsiyon < 20) {
+      seciliPorsiyon += 1;
+      porsiyonGuncelle();
+    }
+  });
+  sifirlaBtn.addEventListener("click", () => {
+    seciliPorsiyon = temelPorsiyon;
+    porsiyonGuncelle();
+  });
+  porsiyonGuncelle();
+
+  const varsayilanDk = Math.max(1, Number(tarif.pisirmeDk) || Number(tarif.hazirlikDk) || 10);
+  let kalanSn = varsayilanDk * 60;
+  let calisiyor = false;
+
+  const zamanKutu = document.createElement("div");
+  zamanKutu.className = "zamanlayici-kutu";
+  zamanKutu.setAttribute("role", "group");
+  zamanKutu.setAttribute("aria-label", "Pişirme zamanlayıcısı");
+
+  const zBaslik = document.createElement("strong");
+  zBaslik.textContent = "Pişirme zamanlayıcısı";
+
+  const zGosterge = document.createElement("span");
+  zGosterge.className = "zamanlayici-ekran";
+  zGosterge.setAttribute("aria-live", "off");
+  zGosterge.textContent = sureFormatla(kalanSn);
+
+  const zDakikaLabel = document.createElement("label");
+  zDakikaLabel.className = "zamanlayici-girdi";
+  zDakikaLabel.textContent = "Dk: ";
+  const zDakikaInput = document.createElement("input");
+  zDakikaInput.type = "number";
+  zDakikaInput.min = "1";
+  zDakikaInput.max = "240";
+  zDakikaInput.value = String(varsayilanDk);
+  zDakikaInput.setAttribute("aria-label", "Zamanlayıcı dakikası");
+  zDakikaLabel.appendChild(zDakikaInput);
+
+  const zBaslatBtn = document.createElement("button");
+  zBaslatBtn.type = "button";
+  zBaslatBtn.className = "btn-mini";
+  zBaslatBtn.textContent = "Başlat";
+
+  const zSifirlaBtn = document.createElement("button");
+  zSifirlaBtn.type = "button";
+  zSifirlaBtn.className = "btn-mini btn-detay";
+  zSifirlaBtn.textContent = "Sıfırla";
+
+  const zDurum = document.createElement("span");
+  zDurum.className = "meta";
+  zDurum.setAttribute("role", "status");
+  zDurum.setAttribute("aria-live", "polite");
+
+  function zamanlayiciCiz() {
+    zGosterge.textContent = sureFormatla(kalanSn);
+    zBaslatBtn.textContent = calisiyor ? "Duraklat" : "Başlat";
+  }
+
+  zDakikaInput.addEventListener("change", () => {
+    const yeniDk = Math.min(240, Math.max(1, Math.round(Number(zDakikaInput.value) || varsayilanDk)));
+    zDakikaInput.value = String(yeniDk);
+    modalSayacDurdur();
+    calisiyor = false;
+    kalanSn = yeniDk * 60;
+    zDurum.textContent = "";
+    zamanlayiciCiz();
+  });
+
+  zBaslatBtn.addEventListener("click", () => {
+    if (calisiyor) {
+      modalSayacDurdur();
+      calisiyor = false;
+      zamanlayiciCiz();
+      return;
+    }
+    if (kalanSn <= 0) {
+      kalanSn = Math.max(1, Number(zDakikaInput.value) || varsayilanDk) * 60;
+    }
+    calisiyor = true;
+    zDurum.textContent = "";
+    zamanlayiciCiz();
+    modalSayacInterval = window.setInterval(() => {
+      kalanSn -= 1;
+      zGosterge.textContent = sureFormatla(kalanSn);
+      if (kalanSn <= 0) {
+        modalSayacDurdur();
+        calisiyor = false;
+        zamanlayiciCiz();
+        zDurum.textContent = "Süre doldu!";
+        toastGoster("Pişirme zamanlayıcısı bitti: " + tarif.ad);
+      }
+    }, 1000);
+  });
+
+  zSifirlaBtn.addEventListener("click", () => {
+    modalSayacDurdur();
+    calisiyor = false;
+    kalanSn = Math.max(1, Number(zDakikaInput.value) || varsayilanDk) * 60;
+    zDurum.textContent = "";
+    zamanlayiciCiz();
+  });
+
+  zamanKutu.appendChild(zBaslik);
+  zamanKutu.appendChild(zGosterge);
+  zamanKutu.appendChild(zDakikaLabel);
+  zamanKutu.appendChild(zBaslatBtn);
+  zamanKutu.appendChild(zSifirlaBtn);
+  zamanKutu.appendChild(zDurum);
+  govde.appendChild(zamanKutu);
+
+  if (tarif.adimlar && tarif.adimlar.length) {
+    const adUst = document.createElement("div");
+    adUst.className = "adim-baslik-satir";
+    const adBas = document.createElement("h3");
+    adBas.textContent = "Hazırlanış (pişirme modu)";
+    const adIlerleme = document.createElement("span");
+    adIlerleme.className = "meta";
+    adIlerleme.setAttribute("aria-live", "polite");
+    adIlerleme.textContent = "0 / " + tarif.adimlar.length + " adım tamam";
+    adUst.appendChild(adBas);
+    adUst.appendChild(adIlerleme);
+    govde.appendChild(adUst);
+
+    const adListe = document.createElement("ol");
+    adListe.className = "pisirme-adimlar";
+    const tamamlanan = new Set();
+
+    tarif.adimlar.forEach((adim, idx) => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      label.className = "adim-secenek";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.addEventListener("change", () => {
+        if (cb.checked) tamamlanan.add(idx);
+        else tamamlanan.delete(idx);
+        li.classList.toggle("tamam", cb.checked);
+        adIlerleme.textContent =
+          tamamlanan.size + " / " + tarif.adimlar.length + " adım tamam";
+      });
+      const metin = document.createElement("span");
+      metin.textContent = adim;
+      label.appendChild(cb);
+      label.appendChild(metin);
+      li.appendChild(label);
       adListe.appendChild(li);
     });
     govde.appendChild(adListe);
@@ -613,6 +996,21 @@ function modalKur() {
 
   m.addEventListener("click", (e) => {
     if (e.target === m) modalKapat();
+  });
+
+  m.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || m.classList.contains("kapali")) return;
+    const odaklanabilir = modalOdaklanabilirler(m);
+    if (!odaklanabilir.length) return;
+    const ilk = odaklanabilir[0];
+    const son = odaklanabilir[odaklanabilir.length - 1];
+    if (e.shiftKey && document.activeElement === ilk) {
+      e.preventDefault();
+      son.focus();
+    } else if (!e.shiftKey && document.activeElement === son) {
+      e.preventDefault();
+      ilk.focus();
+    }
   });
 
   document.body.appendChild(m);
@@ -670,8 +1068,21 @@ function menuBaslat() {
 
   const sayfa = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".site-nav a").forEach((a) => {
-    if (a.getAttribute("href") === sayfa) a.classList.add("aktif");
+    if (a.getAttribute("href") === sayfa) {
+      a.classList.add("aktif");
+      a.setAttribute("aria-current", "page");
+    }
   });
+
+  document.addEventListener("favoriGuncellendi", () => {
+    kartDurumlariniSenkronizeEt();
+    navRozetleriGuncelle();
+  });
+  document.addEventListener("planGuncellendi", () => {
+    kartDurumlariniSenkronizeEt();
+    navRozetleriGuncelle();
+  });
+  navRozetleriGuncelle();
 }
 
 document.addEventListener("DOMContentLoaded", menuBaslat);

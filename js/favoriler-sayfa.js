@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   temizle.addEventListener("click", () => {
     localStorage.setItem(LS_FAVORI, "[]");
+    document.dispatchEvent(new CustomEvent("favoriGuncellendi"));
+    toastGoster("Tüm favoriler temizlendi.");
     ciz();
   });
 

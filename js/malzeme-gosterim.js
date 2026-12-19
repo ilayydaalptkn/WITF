@@ -80,7 +80,7 @@ const MALZEME_KELIME_EN_TR = {
   parsley: "maydanoz",
   dill: "dereotu",
   cinnamon: "tarçın",
-  nutmeg: "hindistan cevizi",
+  nutmeg: "muskat",
   vanilla: "vanilya",
   chocolate: "çikolata",
   cocoa: "kakao",
@@ -90,7 +90,6 @@ const MALZEME_KELIME_EN_TR = {
   pistachios: "fıstık",
   pine: "çam",
   nuts: "kuruyemiş",
-  cream: "krema",
   "sour cream": "ekşi krema",
   "baking powder": "kabartma tozu",
   "baking soda": "karbonat",
@@ -150,11 +149,21 @@ function birimTurkce(birim) {
   return BIRIM_TR[b] || BIRIM_TR[b.toLowerCase()] || b;
 }
 
-function malzemeSatirMetni(m) {
+function miktarFormatla(miktar, carpan = 1) {
+  const sayi = Number(miktar);
+  if (!Number.isFinite(sayi)) return String(miktar);
+  const olcekli = sayi * (Number.isFinite(carpan) && carpan > 0 ? carpan : 1);
+  const yuvarlak = Math.round(olcekli * 100) / 100;
+  return Number.isInteger(yuvarlak)
+    ? String(yuvarlak)
+    : String(yuvarlak).replace(/\.0+$/, "").replace(/(\.\d*[1-9])0+$/, "$1");
+}
+
+function malzemeSatirMetni(m, carpan = 1) {
   let metin = malzemeAdiTurkce(m);
   if (m.miktar != null && m.miktar !== "") {
     const b = birimTurkce(m.birim);
-    metin += " — " + m.miktar + (b ? " " + b : "");
+    metin += " — " + miktarFormatla(m.miktar, carpan) + (b ? " " + b : "");
   } else if (m.birim) {
     metin += " — " + birimTurkce(m.birim);
   }

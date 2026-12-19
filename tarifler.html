@@ -64,17 +64,37 @@
         </select>
       </label>
       <label>
+        En fazla süre
+        <select id="sureFiltre">
+          <option value="0">Süre fark etmez</option>
+          <option value="30">30 dk</option>
+          <option value="60">60 dk</option>
+          <option value="120">120 dk</option>
+        </select>
+      </label>
+      <label>
+        Besin hedefi
+        <select id="besinFiltre">
+          <option value="hepsi">Tümü</option>
+          <option value="dusuk-kalori">Düşük kalori (≤400)</option>
+          <option value="yuksek-protein">Yüksek protein (≥25g)</option>
+        </select>
+      </label>
+      <label>
         Sırala
         <select id="siralama">
           <option value="ad">Ada göre</option>
           <option value="sure">Süreye göre</option>
           <option value="zorluk">Zorluğa göre</option>
+          <option value="kalori">Kaloriye göre (düşükten)</option>
+          <option value="protein">Proteine göre (yüksekten)</option>
         </select>
       </label>
       <label class="filtre-onay">
         <input type="checkbox" id="sadeceFavori">
         Sadece favoriler
       </label>
+      <button type="button" class="btn-ikincil filtre-sifirla" id="filtreSifirla">Sıfırla</button>
     </section>
 
     <p class="meta" id="tarifSayac" aria-live="polite"></p>

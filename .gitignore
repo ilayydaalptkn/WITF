@@ -3,6 +3,8 @@ Thumbs.db
 desktop.ini
 *.log
 .vscode/
+__pycache__/
+*.pyc
 .env
 .env.*
 *.pem
