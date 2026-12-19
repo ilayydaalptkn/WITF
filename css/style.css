@@ -689,47 +689,6 @@ html.koyu .basari {
   display: none !important;
 }
 
-.guven-liste {
-  margin: 0.4rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.guven-liste li {
-  margin: 0.35rem 0;
-}
-
-.kart label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-
-.kart input[type="text"] {
-  width: 100%;
-  padding: 0.5rem;
-  border-radius: 8px;
-  border: 1px solid #d4c4b0;
-  font: inherit;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.kart input[type="text"]:focus {
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
-
-.xss-cikti {
-  margin-top: 0.8rem;
-  padding: 0.7rem 0.8rem;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px dashed rgba(196, 92, 38, 0.45);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-}
-
 .hero-banner {
   background: linear-gradient(135deg, var(--surface) 0%, rgba(196, 92, 38, 0.12) 100%);
   border: 1px solid rgba(196, 92, 38, 0.2);

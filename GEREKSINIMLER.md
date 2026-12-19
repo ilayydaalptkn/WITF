@@ -6,8 +6,8 @@ Bu tablo, ödev PDF’indeki her zorunlu maddenin projede **hangi dosyada ve sat
 
 | Madde | Nerede |
 |-------|--------|
-| En az 3 ayrı sayfa | 5 sayfa: `index.html`, `tarifler.html`, `favoriler.html`, `iletisim.html`, `guvenlik.html` |
-| Ortak gezinme menüsü | Beş HTML sayfasındaki `.site-nav` bölümü |
+| En az 3 ayrı sayfa | 4 sayfa: `index.html`, `tarifler.html`, `favoriler.html`, `iletisim.html` |
+| Ortak gezinme menüsü | Dört HTML sayfasındaki `.site-nav` bölümü |
 | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 16, 23, 34, 38, 55, 103. satırlar |
 | Meta viewport | `index.html` 5. satır (diğer sayfalarda da aynı) |
 | Form + `required`, `type="email"`, `minlength` | `iletisim.html` 47–70. satırlar |
@@ -75,7 +75,7 @@ Final yasağı nedeniyle React, Express, helmet, cors ve zod kullanılmadı. Ayn
 
 | Slayt konusu | WITF karşılığı |
 |--------------|----------------|
-| XSS, `textContent` | `js/ortak.js` kart metni; `js/iletisim-sayfa.js` başarı adı; deneme `guvenlik.html` |
+| XSS, `textContent` | `js/ortak.js` kart metni; `js/iletisim-sayfa.js` başarı adı |
 | İzin listesi ve uzunluk | `js/guvenlik.js` `KONU_IZIN`, `UZUNLUK`, `guvenliMetin` |
 | `javascript:` bağlantı yasağı | `js/guvenlik.js` `baglantiGuvenli` |
 | CSP | Her HTML sayfasının head meta etiketi |

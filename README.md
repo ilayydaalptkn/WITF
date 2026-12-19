@@ -13,7 +13,7 @@ Madde madde satır eşlemesi: **[GEREKSINIMLER.md](GEREKSINIMLER.md)**
 
 ## Projenin amacı
 
-Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında eşleşenleri uyum yüzdesine göre sıralar, eksik malzemeyi ve kalori/protein değerlerini gösterir. Beş sayfa vardır: buzdolabı araması, tarif kütüphanesi, favoriler, iletişim formu ve güvenlik uygulamaları.
+Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında eşleşenleri uyum yüzdesine göre sıralar, eksik malzemeyi ve kalori/protein değerlerini gösterir. Dört sayfa vardır: buzdolabı araması, tarif kütüphanesi, favoriler ve iletişim formu.
 
 ## Sayfalar
 
@@ -23,13 +23,12 @@ Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında e
 | `tarifler.html` | 501 tarif; ad/malzeme araması, kategori, zorluk, sıralama, favori süzgeci, sayfalama |
 | `favoriler.html` | Kaydedilen favorileri listeleme, planda kullanma ve topluca temizleme |
 | `iletisim.html` | Doğrulanmış iletişim formu; taslak `localStorage`'da |
-| `guvenlik.html` | XSS denemesi, bağlantı izin listesi, güvenlik notları |
 
 ## Klasör yapısı
 
 ```
 WITF/
-├── index.html, tarifler.html, favoriler.html, iletisim.html, guvenlik.html
+├── index.html, tarifler.html, favoriler.html, iletisim.html
 ├── css/style.css
 ├── js/
 │   ├── ortak.js
@@ -38,7 +37,6 @@ WITF/
 │   ├── favoriler-sayfa.js
 │   ├── iletisim-sayfa.js
 │   ├── guvenlik.js
-│   ├── guvenlik-sayfa.js
 │   ├── malzeme-gosterim.js
 │   └── tarifler-veri.js
 ├── data/tarifler.json
@@ -72,7 +70,7 @@ WITF/
 | `localStorage` | `js/ortak.js`, 281. satır (favori); 657. satır (tema) |
 | Form `preventDefault` | `js/iletisim-sayfa.js`, 54. satır |
 | `textContent` | `js/ortak.js`, 406. satır |
-| XSS / izin listesi | `js/guvenlik.js`; deneme sayfası `guvenlik.html` |
+| XSS / izin listesi | `js/guvenlik.js`; güvenli DOM çıktısı `js/iletisim-sayfa.js` |
 | CSP ve başlıklar | Her sayfanın `<head>` meta etiketi; yerel sunucu `guvenli_sunucu.py`; Netlify/Cloudflare `_headers` |
 
 Tam tablo: `GEREKSINIMLER.md`.

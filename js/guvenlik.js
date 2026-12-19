@@ -29,12 +29,3 @@ function epostaGecerli(ep) {
 function konuIzinli(deger) {
   return KONU_IZIN.includes(String(deger || ""));
 }
-
-function baglantiGuvenli(url) {
-  try {
-    const adres = new URL(String(url), window.location.href);
-    return adres.protocol === "http:" || adres.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
