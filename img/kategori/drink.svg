@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" role="img" aria-label="İçecek">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f1ef"/><stop offset="1" stop-color="#c3e0db"/></linearGradient></defs>
+  <rect width="120" height="72" rx="12" fill="url(#g)"/>
+  <path d="M45 24h30l-4 34H49L45 24z" fill="#fff" stroke="#2d6a4f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M47 34h26l-2.8 22H49.8L47 34z" fill="#e07a3a"/>
+  <path d="M64 14l-4 22" stroke="#2d6a4f" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="72" cy="24" r="6" fill="#f2c14e"/>
+</svg>

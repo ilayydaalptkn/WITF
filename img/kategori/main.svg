@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" role="img" aria-label="Ana yemek">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4d6"/><stop offset="1" stop-color="#e9c8ae"/></linearGradient></defs>
+  <rect width="120" height="72" rx="12" fill="url(#g)"/>
+  <ellipse cx="60" cy="46" rx="34" ry="13" fill="#ffffff" stroke="#c45c26" stroke-width="2.5"/>
+  <ellipse cx="60" cy="44" rx="24" ry="8" fill="#c45c26" opacity="0.18"/>
+  <path d="M40 43c3-11 11-17 20-17s17 6 20 17" fill="#c45c26"/>
+  <path d="M51 22c0-4 3-5 3-8M60 20c0-4 3-5 3-8M69 22c0-4 3-5 3-8" stroke="#9a4520" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <circle cx="53" cy="37" r="3.2" fill="#f2c14e"/>
+  <circle cx="67" cy="36" r="2.8" fill="#2d6a4f"/>
+</svg>

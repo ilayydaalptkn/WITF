@@ -86,11 +86,68 @@
         </div>
       </article>
 
-      <article class="kart plan-kart">
+      <article class="kart plan-kart" id="planKart">
         <h2><span class="witf-mark-inline">WITF</span> menü planı</h2>
-        <p class="meta">Kartlardan “Plana ekle” → günlük makro özeti.</p>
+        <p class="meta">Kartlardan “Plana ekle” → günlük makro özeti ve alışveriş listesi.</p>
         <div id="planIcerik"></div>
+        <div id="alisverisBolum" class="alisveris-bolum"></div>
       </article>
+    </section>
+
+    <section class="bolum rulet-bolum" aria-labelledby="ruletBaslik">
+      <div class="rulet-baslik">
+        <div>
+          <p class="witf-pill">Bugün ne pişirsem?</p>
+          <h2 id="ruletBaslik" class="bolum-baslik">WITF tarif ruleti</h2>
+          <p class="meta">Kriterlerini seç; 501 tarif arasından sürprizini WITF belirlesin.</p>
+        </div>
+        <span class="rulet-rozet" aria-hidden="true">SÜRPRİZ</span>
+      </div>
+
+      <div class="rulet-panel">
+        <div class="rulet-kontrol" role="group" aria-label="Rulet ölçütleri">
+          <label>
+            Kategori
+            <select id="ruletKategori">
+              <option value="hepsi">Tüm kategoriler</option>
+            </select>
+          </label>
+          <label>
+            En fazla süre
+            <select id="ruletSure">
+              <option value="0">Süre fark etmez</option>
+              <option value="30">30 dakika</option>
+              <option value="60">60 dakika</option>
+              <option value="120">120 dakika</option>
+            </select>
+          </label>
+          <label>
+            Zorluk
+            <select id="ruletZorluk">
+              <option value="hepsi">Tümü</option>
+              <option value="easy">Kolay</option>
+              <option value="medium">Orta</option>
+              <option value="hard">Zor</option>
+            </select>
+          </label>
+          <label class="rulet-onay">
+            <input type="checkbox" id="ruletDolap">
+            Sadece elimdeki malzemelerle eşleşenler
+          </label>
+          <button type="button" class="btn-primary rulet-btn" id="ruletCevirBtn">Ruleti çevir</button>
+        </div>
+
+        <div class="rulet-sahne">
+          <div class="rulet-ok" aria-hidden="true"></div>
+          <div class="rulet-carki" id="ruletCarki" aria-hidden="true">
+            <span id="ruletOnizleme">?</span>
+          </div>
+          <p id="ruletDurum" class="rulet-durum" role="status" aria-live="polite">
+            Seçimini yap ve ruleti çevir.
+          </p>
+        </div>
+      </div>
+      <div id="ruletSonuc" class="rulet-sonuc" aria-live="polite"></div>
     </section>
 
     <section class="bolum" aria-labelledby="oneCikanBaslik">
