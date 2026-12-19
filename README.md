@@ -19,8 +19,8 @@ Kullanıcı elindeki malzemeleri yazar. Site 501 açık kaynak tarif arasında e
 
 | Dosya | Açıklama |
 |-------|----------|
-| `index.html` | Malzeme girişi, hızlı etiketler, eşleşen tarifler, menü planı makroları, öne çıkan tarifler |
-| `tarifler.html` | 501 tarif; ad/malzeme araması, kategori, zorluk, sıralama, favori süzgeci, sayfalama |
+| `index.html` | Malzeme girişi, hızlı etiketler, eşleşen tarifler, menü planı makroları, eksik alışveriş listesi, dolap entegreli tarif ruleti, öne çıkan tarifler |
+| `tarifler.html` | 501 tarif; ad/malzeme araması, kategori, zorluk, en fazla süre, besin hedefi, sıralama, favori süzgeci, URL durumu ve sayfalama |
 | `favoriler.html` | Kaydedilen favorileri listeleme, planda kullanma ve topluca temizleme |
 | `iletisim.html` | Doğrulanmış iletişim formu; taslak `localStorage`'da |
 
@@ -40,8 +40,10 @@ WITF/
 │   ├── malzeme-gosterim.js
 │   └── tarifler-veri.js
 ├── data/tarifler.json
-├── img/witf-fridge-hero.svg
-├── img/ekran/
+├── img/
+│   ├── witf-fridge-hero.svg
+│   ├── kategori/ (10 kategori SVG illüstrasyonu)
+│   └── ekran/
 ├── tools/
 ├── baslat-sunucu.bat
 ├── GEREKSINIMLER.md
@@ -59,17 +61,17 @@ WITF/
 
 | Gereksinim | Dosya ve satır |
 |------------|----------------|
-| Grid | `css/style.css`, 403. satır (`.tarif-grid`) |
+| Grid | `css/style.css`, 421. satır (`.tarif-grid`) |
 | Flexbox | `css/style.css`, 66. satır (`.header-inner`) |
 | `:root` değişkenleri | `css/style.css`, 4. satır |
-| Kırılma noktaları | `css/style.css`, 206 / 410 / 805 / 252 / 416. satırlar |
-| Hamburger menü | `css/style.css`, 206. satır; `js/ortak.js`, 632. satır |
-| `fetch` + `async/await` | `js/ortak.js`, 220. ve 257. satırlar |
-| `createElement` | `js/ortak.js`, 396. satır |
-| Arama / filtre | `js/tarifler-sayfa.js`, 47. satır; `js/ana-sayfa.js`, 159. satır |
-| `localStorage` | `js/ortak.js`, 283. satır (favori); 659. satır (tema) |
+| Kırılma noktaları | `css/style.css`, 224 / 270 / 428 / 434 / 867. satırlar |
+| Hamburger menü | `css/style.css`, 224. satır; `js/ortak.js`, 1030. satır |
+| `fetch` + `async/await` | `js/ortak.js`, 232. ve 269. satırlar |
+| `createElement` | `js/ortak.js`, 516. satır |
+| Arama / filtre | `js/tarifler-sayfa.js`, 90. satır; `js/ana-sayfa.js`, 428. satır |
+| `localStorage` | `js/ortak.js`, 293 (favori), 310 (plan), 331 (alışveriş), 1058 (tema) |
 | Form `preventDefault` | `js/iletisim-sayfa.js`, 51. satır |
-| `textContent` | `js/ortak.js`, 408. satır |
+| `textContent` | `js/ortak.js`, 543. satır |
 | XSS / izin listesi | `js/guvenlik.js`; güvenli DOM çıktısı `js/iletisim-sayfa.js` |
 | CSP ve başlıklar | Her sayfanın `<head>` meta etiketi; yerel sunucu `guvenli_sunucu.py`; Netlify/Cloudflare `_headers` |
 
@@ -84,7 +86,7 @@ Final projesi çerçeve kullanmadığı için Express, helmet, cors ve zod eklen
 - `Content-Security-Policy` yalnızca bu sitenin betiğini çalıştırır. Google Fonts açıkça izinlidir.
 - Yerel `baslat-sunucu.bat`, `X-Content-Type-Options`, `X-Frame-Options: DENY` ve `Referrer-Policy` gönderir.
 - `.env` ve anahtar dosyaları `.gitignore` içindedir. Repoda API anahtarı yoktur.
-- `localStorage` tema, favori, plan ve form taslağı içindir. Şifre veya oturum token’ı tutulmaz.
+- `localStorage` tema, favori, plan, alışveriş listesi ve form taslağı içindir. Şifre veya oturum token’ı tutulmaz.
 - Yayın (GitHub Pages, Netlify, Cloudflare) HTTPS verir. `upgrade-insecure-requests` yerel `http://127.0.0.1` sunucusunu bozacağı için meta etikete konmadı.
 
 ## Kullanılan veri / API ve lisans
