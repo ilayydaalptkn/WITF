@@ -5,6 +5,7 @@ desktop.ini
 .vscode/
 __pycache__/
 *.pyc
+*.zip
 .env
 .env.*
 *.pem

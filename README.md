@@ -7,8 +7,6 @@
 
 Buzdolabındaki malzemelere göre dünya mutfağından tarif öneren, uyum yüzdesi ve porsiyon makrolarını gösteren, menü planı tutan statik web sitesi. **CEN303 Web Mobil Programlama** final projesidir.
 
-Madde madde satır eşlemesi: **[GEREKSINIMLER.md](GEREKSINIMLER.md)**
-
 ---
 
 ## Projenin amacı
@@ -44,50 +42,48 @@ WITF/
 │   ├── witf-fridge-hero.svg
 │   ├── kategori/ (10 kategori SVG illüstrasyonu)
 │   └── ekran/
-├── tools/
-├── baslat-sunucu.bat
-├── GEREKSINIMLER.md
 └── README.md
 ```
 
 ## Çalıştırma
 
-1. **Önerilen:** `baslat-sunucu.bat` çift tık → `http://127.0.0.1:8080/`
-2. **Alternatif:** VS Code Live Server — kök klasör **WITF**
+1. **Canlı site:** [https://ilayydaalptkn.github.io/WITF/](https://ilayydaalptkn.github.io/WITF/)
+2. **Yerelde:** VS Code Live Server (kök klasör **WITF**) veya `index.html` dosyasını doğrudan tarayıcıda açma.
 
-`fetch` gereksinimi için site `http://` ile açılmalıdır. `file://` açılışında yedek `js/tarifler-veri.js` devreye girer.
+`fetch` gereksinimi için site `http://` ile açılmalıdır. `file://` açılışında yedek `js/tarifler-veri.js` otomatik devreye girer.
 
 ## Gereksinimlerin karşılandığı yerler
 
 | Gereksinim | Dosya ve satır |
 |------------|----------------|
-| Grid | `css/style.css`, 421. satır (`.tarif-grid`) |
-| Flexbox | `css/style.css`, 66. satır (`.header-inner`) |
-| `:root` değişkenleri | `css/style.css`, 4. satır |
-| Kırılma noktaları | `css/style.css`, 224 / 270 / 428 / 434 / 867. satırlar |
-| Hamburger menü | `css/style.css`, 224. satır; `js/ortak.js`, 1030. satır |
-| `fetch` + `async/await` | `js/ortak.js`, 232. ve 269. satırlar |
-| `createElement` | `js/ortak.js`, 516. satır |
-| Arama / filtre | `js/tarifler-sayfa.js`, 90. satır; `js/ana-sayfa.js`, 428. satır |
-| `localStorage` | `js/ortak.js`, 293 (favori), 310 (plan), 331 (alışveriş), 1058 (tema) |
-| Form `preventDefault` | `js/iletisim-sayfa.js`, 51. satır |
-| `textContent` | `js/ortak.js`, 543. satır |
-| XSS / izin listesi | `js/guvenlik.js`; güvenli DOM çıktısı `js/iletisim-sayfa.js` |
-| CSP ve başlıklar | Her sayfanın `<head>` meta etiketi; yerel sunucu `guvenli_sunucu.py`; Netlify/Cloudflare `_headers` |
+| En az 3 ayrı sayfa ve ortak menü | `index.html`, `tarifler.html`, `favoriler.html`, `iletisim.html` (`.site-nav`) |
+| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html`, 18 / 25 / 37 / 41 / 58 / 167. satırlar |
+| `meta viewport` etiketi | Tüm HTML sayfaları, 5. satır |
+| Doğrulamalı form (`required`, `type="email"`, `minlength`) | `iletisim.html`, 50–75. satırlar |
+| Görsellerde anlamlı `alt` metni | `index.html` 39. satır; `iletisim.html` 45. satır; dinamik kart SVG `js/ortak.js` 532. satır |
+| Tek harici CSS ve `:root` değişkenleri | `css/style.css`, 4. satır (`html.koyu` 18. satır) |
+| Flexbox | `css/style.css`, 66. satır (`.header-inner`), 167. satır (`.site-nav ul`) |
+| CSS Grid | `css/style.css`, 264. satır (`.grid-2`), 421. satır (`.tarif-grid`) |
+| En az 2 kırılma noktası (telefon / tablet / masaüstü) | `css/style.css`, 224 / 270 / 428 / 434 / 867. satırlar |
+| Mobilde açılıp kapanan hamburger menü | `css/style.css`, 224–244. satırlar; `js/ortak.js`, 1030. satır |
+| Geçiş (`transition`) ve animasyon (`@keyframes`) | `css/style.css`, 185, 385 (`pulse`), 1070 (`rulet-don`) |
+| `:hover` ve `:focus` durumları | `css/style.css`, 51–52, 203–204, 300–304. satırlar |
+| Harici `.js` ve `addEventListener` (3+ olay, satır içi olay yok) | `click`: `js/ortak.js` 596; `input`: `js/tarifler-sayfa.js` 197; `submit`: `js/iletisim-sayfa.js` 50 |
+| `createElement` ile dinamik öğe oluşturma | `js/ortak.js`, 516–545. satırlar (`tarifKartiOlustur`) |
+| Arama ve filtreleme | `js/ana-sayfa.js`, 428. satır; `js/tarifler-sayfa.js`, 90–131. satırlar |
+| `classList` ile görünüm değiştirme | `js/ortak.js`, 523 (favori), 1030 (menü), 1058 (koyu tema) |
+| `fetch` + `async/await` ve yükleniyor/hata durumları | `js/ortak.js`, 232–291. satırlar (`data/tarifler.json`) |
+| `localStorage` | `js/ortak.js`, 293 (favori), 310 (plan), 331 (alışveriş), 1058 (tema); `js/iletisim-sayfa.js`, 16 (taslak) |
+| Form `preventDefault`, alan yanı hata ve başarı bildirimi | `js/iletisim-sayfa.js`, 40–95. satırlar |
+| Güvenli kodlama (`textContent`, sıfır `innerHTML`, API anahtarı yok) | `js/ortak.js` 543; `js/iletisim-sayfa.js` 87; `js/guvenlik.js`; HTML `<head>` CSP meta etiketi |
 
-Tam tablo: `GEREKSINIMLER.md`.
+## Güvenlik
 
-## Güvenlik (ders slaytları)
-
-Final projesi çerçeve kullanmadığı için Express, helmet, cors ve zod eklenmedi. Slayttaki kuralların statik karşılığı uygulandı:
-
-- Kullanıcı metni `textContent` ile yazılır. `innerHTML`, `eval` ve `javascript:` bağlantısı yok.
-- İletişim konusu izin listesi: `oner`, `hata`, `diger`. Uzunluk sınırları kodda yeniden denetlenir.
-- `Content-Security-Policy` yalnızca bu sitenin betiğini çalıştırır. Google Fonts açıkça izinlidir.
-- Yerel `baslat-sunucu.bat`, `X-Content-Type-Options`, `X-Frame-Options: DENY` ve `Referrer-Policy` gönderir.
-- `.env` ve anahtar dosyaları `.gitignore` içindedir. Repoda API anahtarı yoktur.
-- `localStorage` tema, favori, plan, alışveriş listesi ve form taslağı içindir. Şifre veya oturum token’ı tutulmaz.
-- Yayın (GitHub Pages, Netlify, Cloudflare) HTTPS verir. `upgrade-insecure-requests` yerel `http://127.0.0.1` sunucusunu bozacağı için meta etikete konmadı.
+- Kullanıcı metni `textContent` ile yazılır; projede `innerHTML`, `eval` ve satır içi `onclick` yoktur.
+- İletişim konusu izin listesi (`oner`, `hata`, `diger`) ve alan uzunluk sınırları `js/guvenlik.js` içinde yeniden denetlenir.
+- Her sayfanın `<head>` bölümünde `Content-Security-Policy` meta etiketi bulunur; yalnızca bu sitenin betikleri ve Google Fonts izinlidir.
+- Repoda ve kodda harici API anahtarı yoktur; `localStorage` yalnızca tema, favori, plan, alışveriş listesi ve form taslağı içindir (şifre veya oturum token’ı tutulmaz).
+- Canlı yayın (GitHub Pages) HTTPS üzerinden sunulur.
 
 ## Kullanılan veri / API ve lisans
 
@@ -97,8 +93,6 @@ Final projesi çerçeve kullanmadığı için Express, helmet, cors ve zod eklen
 - Atıf: *UniTools — theunitools.com*
 - Besin değerleri porsiyon başı tahmindir; tıbbi ölçüm değildir.
 - Tarif başlıkları ve hazırlanış adımları kaynak dilde (çoğunlukla İngilizce) durur. Malzeme satırları `js/malzeme-gosterim.js` sözlüğüyle mümkün olduğunca Türkçe gösterilir.
-
-Yenilemek için: `python tools/yenile-veri.py`
 
 ## Ekran görüntüleri
 
